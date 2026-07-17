@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+     <meta name="description" content="Welcome to website ,this is a  simple gradient generator ,made as a  first project With the help of java script as a  project ">
+
+    <meta name="keywords" content="gradient, css , gradient hunt">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <title>Gradient Hunt</title>
+    <style>
+       *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(to right,#004773,#54d542);
+    transition: all 0.5s ease;
+        position: relative;
+
+}
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 50px;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo{
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links{
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    /* font-size: 1.2rem; */
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 500;
+    transition:all 0.3s linear ;
+}
+
+.nav-links a:hover{
+    opacity: 0.8;
+   color:#4274D9;
+}
+section{
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+section div:first-child{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+button{
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.2);
+    color: rgb(255, 249, 249);
+
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.35);
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+h3{
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.copycode{
+    background: rgba(0,0,0,0.25);
+    color: white;
+
+    padding: 1rem;
+    border-radius: 12px;
+
+    text-align: left;
+    font-family: monospace;
+    font-size: 1rem;
+
+    cursor: pointer;
+    word-break: break-all;
+
+    transition: all 0.3s ease;
+}
+
+.copycode:hover{
+    background: rgba(0,0,0,0.4);
+   
+    scale:1.02;
+}
+
+.copycode::before{
+    content: "📋 ";
+}
+
+@media (max-width: 600px){
+
+    section{
+        padding: 1.5rem;
+    }
+
+    section div:first-child{
+        flex-direction: column;
+    }
+
+    button{
+        width: 100%;
+    }
+
+    .copycode{
+        font-size: 0.9rem;
+    }
+    nav{
+         flex-direction: column;
+        gap:1rem;
+    }
+}
+    </style>
+</head>
+<body>
+   <nav>
+    <div class="logo">🎨 Gradient Hunt</div>
+
+    <ul class="nav-links">
+        <li><a href="https://www.instagram.com/_nitish_joshii/"><i class="fa-brands fa-instagram" target="_blank"></i></a></i></li>
+
+        <li><a href="https://www.linkedin.com/in/nitish-joshi-0589b8379/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3B61IPMs3TS8qqFUy67bpEyg%3D%3D " target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        
+        <li><a href="https://github.com/cdt-Nitish"><i class="fa-brands fa-github" target="_blank"></i></a></li>
+    </ul>
+</nav>
+    <section>
+        <div>
+            <button id="btn">#051937 </button>
+            <button id="btn1">#008793</button>
+
+        </div>
+        <h3>Copy your code here</h3>
+        <div class="copycode">
+            background-image: linear-gradient(to-right,#004773,#54d542);
+        </div>
+    </section>
+
+
+<!-- * Script  -->
+    <script>
+        let btn1=document.getElementById("btn");
+        let btn2=document.getElementById("btn1");
+        let copydiv=document.querySelector(".copycode");
+        let rgb1="#004773";
+        let rgb2="#54d542";
+
+
+        const hexValue = ()=>{
+             let hexval="0123456789abcdef";
+            let color="#";
+            for(let i=0;i<6;i++){//Rndom genetator
+                color=color+(hexval[Math.floor(Math.random()*16)]);
+             
+            }
+            return color;
+        }
+        //Left Btn 
+        const handlebtn1 =() =>{
+            rgb1=hexValue();
+            btn1.innerText=rgb1;
+        //    console.log(rgb1);
+          document.body.style.backgroundImage=`linear-gradient(to right,${rgb1},${rgb2})`;
+        copydiv.innerHTML= `background-image: linear-gradient(to-right,${rgb1},${rgb2})`;
+        };
+
+        //Right Btn
+        const handlebtn2 =() =>{
+            rgb2=hexValue();
+              btn2.innerText=rgb2;
+            //   console.log(rgb2);
+        document.body.style.backgroundImage=`linear-gradient(to right,${rgb1},${rgb2})`;
+        copydiv.innerHTML= `background-image: linear-gradient(to-right,${rgb1},${rgb2})`;
+        };
+
+
+        btn1.addEventListener("click",handlebtn1);
+        btn2.addEventListener("click",handlebtn2);
+
+        copydiv.addEventListener("click",()=>{
+            navigator.clipboard.writeText(copydiv.innerText);
+            alert("Code copied sucessfully");
+        });
+    </script>
+</body>
+</html>
